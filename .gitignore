@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# IDE/editor files
+.idea/
+.vscode/
+
+# macOS system files
+.DS_Store
+
+# pytest cache
+.pytest_cache/

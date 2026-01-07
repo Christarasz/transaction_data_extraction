@@ -1,0 +1,46 @@
+# Service Configuration
+service:
+  name: extraction_service
+  version: "1.0.0"
+
+# FastAPI Configuration (NEW)
+fastapi:
+  host: 0.0.0.0
+  port: 8001  # Different port from Repo 1
+  debug: true
+  title: "Document Extraction API"
+  description: "API for extracting structured data from classified documents"
+
+# Kafka Configuration
+kafka:
+  bootstrap_servers:
+    - localhost:9092
+  consumer:
+    group_id: extraction_service_group
+    auto_offset_reset: earliest
+    enable_auto_commit: true
+  producer:
+    acks: all
+    retries: 3
+  topics:
+    classification_results: classification_results
+    extraction_results: extraction_results
+    hitl_queue: hitl_queue
+  message_format:
+    pretty_print: true
+    include_metadata: true
+
+# Processing Configuration
+processing:
+  classification_confidence_threshold: 75.0
+
+# Service Configuration
+service:
+  name: extraction_service
+  version: "1.0.0"
+
+# LLM Configuration
+llm:
+  model: gpt-4o
+  max_tokens: 4000
+  temperature: 0.0
